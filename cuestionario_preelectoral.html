@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Preelectoral Municipal - Cuestionario</title>
+    <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=AsUNl1qQXGVsrmqSBDEsRYsNB0S2uReyJbqYkpJUEV5EmiRd6sMr5qXHKWVsi9TfSNDsM7e1o7AM3rWuaJksUL60Bk0pvrMfEG0WY3qo7da7w4CktNKHHrmEHJsqyRLVv4CacHebf6BHIarUQ9sGkwY0sBcbgm6lMSFH13XMD0DCdFfDKG5bwEKzHRnM5PGcZOBATXGcPw0jAnDodKGV3DO0MWBi7sd9Rsc91cU0RLT78az8i8Q0M45oyNr3qkJXo1d0YWT1BowNxNO-yJP4UksF8Jr0XkamBFu7__N-yhcLLQcHMomBuKU-gKDfCd9M21YMnBHrTYWacD0AO41OJg" charset="UTF-8"></script><style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #3b6998;
+            --accent: #d97706;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 35px 45px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        header h1 {
+            color: var(--primary);
+            margin: 0 0 8px 0;
+            font-size: 1.8rem;
+        }
+        header p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .meta-box {
+            background: #eef2f6;
+            border-left: 4px solid var(--secondary);
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h2 {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 1.15rem;
+            margin-top: 32px;
+        }
+        .question {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .q-title {
+            font-weight: 600;
+            font-size: 1.02rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .q-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        select, input[type="number"], input[type="text"] {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 350px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+        .scale-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .scale-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 6px 10px;
+            min-width: 34px;
+            font-size: 0.88rem;
+        }
+        .hidden {
+            display: none;
+        }
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-submit:hover {
+            background-color: var(--secondary);
+        }
+        #resultado-msg {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Cuestionario de Opinión Preelectoral Municipal</h1>
+        <p>Estudio sociológico sobre intención de voto, valoración de candidaturas y prioridades ciudadanas (N = 1.600 | 21 Distritos)</p>
+    </header>
+
+    <div class="meta-box">
+        <strong>Instrucciones metodológicas:</strong> Tiempo estimado de administración: 8-10 minutos. Las listas de partidos y candidatos en las preguntas P5, P6, P8, P9 y P10 se presentan con rotación aleatoria automática para evitar el sesgo de primacía.
+    </div>
+
+    <form id="encuestaForm" onsubmit="validarEnvio(event)">
+
+        <!-- BLOQUE 1 -->
+        <h2>Bloque 1: Filtros y Contexto General</h2>
+
+        <div class="question">
+            <span class="q-title">P1. [Filtro de residencia y edad] ¿Reside usted habitualmente en esta ciudad y tiene 18 años o más?</span>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" name="p1" value="1" required onchange="checkFiltroP1(this.value)"> 1. Sí (Continuar)</label>
+                <label class="option-item"><input type="radio" name="p1" value="2" onchange="checkFiltroP1(this.value)"> 2. No (Fin de entrevista)</label>
+            </div>
+            <p id="alerta-p1" style="color:#b91c1c; font-weight:600; display:none; margin-top:8px;">Entrevista finalizada: el encuestado no cumple el perfil del universo electoral.</p>
+        </div>
+
+        <div id="cuerpo-cuestionario">
+            <div class="question">
+                <span class="q-title">P2. [Filtro de distrito] ¿En cuál de los 21 distritos de la ciudad reside usted actualmente?</span>
+                <select name="p2" required>
+                    <option value="">-- Seleccione su distrito --</option>
+                    <option value="D01">Distrito 01 - Centro</option>
+                    <option value="D02">Distrito 02 - Arganzuela</option>
+                    <option value="D03">Distrito 03 - Retiro</option>
+                    <option value="D04">Distrito 04 - Salamanca</option>
+                    <option value="D05">Distrito 05 - Chamartín</option>
+                    <option value="D06">Distrito 06 - Tetuán</option>
+                    <option value="D07">Distrito 07 - Chamberí</option>
+                    <option value="D08">Distrito 08 - Fuencarral-El Pardo</option>
+                    <option value="D09">Distrito 09 - Moncloa-Aravaca</option>
+                    <option value="D10">Distrito 10 - Latina</option>
+                    <option value="D11">Distrito 11 - Carabanchel</option>
+                    <option value="D12">Distrito 12 - Usera</option>
+                    <option value="D13">Distrito 13 - Puente de Vallecas</option>
+                    <option value="D14">Distrito 14 - Moratalaz</option>
+                    <option value="D15">Distrito 15 - Ciudad Lineal</option>
+                    <option value="D16">Distrito 16 - Hortaleza</option>
+                    <option value="D17">Distrito 17 - Villaverde</option>
+                    <option value="D18">Distrito 18 - Villa de Vallecas</option>
+                    <option value="D19">Distrito 19 - Vicálvaro</option>
+                    <option value="D20">Distrito 20 - San Blas-Canillejas</option>
+                    <option value="D21">Distrito 21 - Barajas</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P3. Para comenzar, ¿cómo calificaría la situación general actual de la ciudad?</span>
+                <div class="options-grid">
+                    <label class="option-item"><input type="radio" name="p3" value="1" required> 1. Muy buena</label>
+                    <label class="option-item"><input type="radio" name="p3" value="2"> 2. Buena</label>
+                    <label class="option-item"><input type="radio" name="p3" value="3"> 3. Regular</label>
+                    <label class="option-item"><input type="radio" name="p3" value="4"> 4. Mala</label>
+                    <label class="option-item"><input type="radio" name="p3" value="5"> 5. Muy mala</label>
+                    <label class="option-item"><input type="radio" name="p3" value="98"> 98. No sabe</label>
+                    <label class="option-item"><input type="radio" name="p3" value="99"> 99. No contesta</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P4. ¿Cuál diría que es, a su juicio, el principal problema que existe actualmente en la ciudad? ¿Y el segundo?</span>
+                <span class="q-note">Seleccione un máximo de dos opciones.</span>
+                <div class="options-grid">
+                    <label class="option-item"><input type="checkbox" name="p4" value="1" onclick="limitarP4(this)"> 01. Vivienda y alquiler</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="2" onclick="limitarP4(this)"> 02. Transporte y tráfico</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="3" onclick="limitarP4(this)"> 03. Limpieza y basuras</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="4" onclick="limitarP4(this)"> 04. Seguridad ciudadana</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="5" onclick="limitarP4(this)"> 05. Empleo y economía</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="6" onclick="limitarP4(this)"> 06. Sanidad / Serv. sociales</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="7" onclick="limitarP4(this)"> 07. Medio ambiente</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="8" onclick="limitarP4(this)"> 08. Impuestos municipales</label>
+                    <label class="option-item"><input type="checkbox" name="p4" value="96" onclick="limitarP4(this)"> 96. Otro</label>
+                </div>
+            </div>
+
+            <!-- BLOQUE 2 -->
+            <h2>Bloque 2: Conocimiento y Valoración de Candidatos</h2>
+
+            <div class="question">
+                <span class="q-title">P5. Indique si conoce a cada candidato/a a la Alcaldía y, en caso afirmativo, valórelo/a de 0 (muy mal) a 10 (muy bien).</span>
+                <span class="q-note">Orden rotado aleatoriamente en cada sesión.</span>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Candidato/a</th>
+                            <th>¿Le conoce?</th>
+                            <th>Valoración (0 - 10)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-candidatos">
+                        <!-- Se rellena dinámicamente con rotación aleatoria -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P6. Independientemente de a quién vaya a votar, ¿quién cree usted que sería mejor alcalde o alcaldesa para la ciudad?</span>
+                <select name="p6" id="select-p6" required>
+                    <option value="">-- Seleccione una opción --</option>
+                </select>
+            </div>
+
+            <!-- BLOQUE 3 -->
+            <h2>Bloque 3: Comportamiento Electoral e Intención de Voto</h2>
+
+            <div class="question">
+                <span class="q-title">P7. En una escala de 0 a 10 (0 = "con toda seguridad no iré a votar", 10 = "con toda seguridad iré a votar"), ¿qué probabilidad hay de que acuda a votar?</span>
+                <div class="scale-row" id="escala-p7"></div>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P8. [Intención directa de voto] Si las elecciones municipales se celebraran mañana mismo, ¿a qué partido votaría usted?</span>
+                <select name="p8" id="select-p8" required onchange="logicaFlujoVoto(this.value)">
+                    <option value="">-- Seleccione respuesta --</option>
+                </select>
+            </div>
+
+            <div class="question hidden" id="bloque-p9">
+                <span class="q-title">P9. [Simpatía / Cercanía] Aunque todavía no lo tenga decidido o prefiera no decirlo, ¿por cuál de los siguientes partidos siente más simpatía o cercanía?</span>
+                <select name="p9" id="select-p9" onchange="logicaP9(this.value)">
+                    <option value="">-- Seleccione partido cercano --</option>
+                </select>
+            </div>
+
+            <div class="question hidden" id="bloque-p10">
+                <span class="q-title">P10. [Fidelidad y volatilidad] ¿Tiene totalmente decidido votar a ese partido o duda con algún otro?</span>
+                <div class="options-grid" style="margin-bottom:10px;">
+                    <label class="option-item"><input type="radio" name="p10_estado" value="1" onchange="toggleSegundoPartido(false)"> 1. Lo tiene totalmente decidido</label>
+                    <label class="option-item"><input type="radio" name="p10_estado" value="2" onchange="toggleSegundoPartido(true)"> 2. Podría cambiar y duda con otro</label>
+                </div>
+                <div id="div-p10-segundo" class="hidden">
+                    <label>¿Con qué segundo partido duda principalmente?</label><br>
+                    <select name="p10_partido2" id="select-p10"></select>
+                </div>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P11. [Recuerdo de voto] En las anteriores elecciones municipales de hace cuatro años, ¿qué hizo usted?</span>
+                <select name="p11" id="select-p11" required>
+                    <option value="">-- Seleccione recuerdo de voto --</option>
+                </select>
+            </div>
+
+            <!-- BLOQUE 4 -->
+            <h2>Bloque 4: Ideología y Variables Sociodemográficas</h2>
+
+            <div class="question">
+                <span class="q-title">P12. En una escala donde 1 es "extrema izquierda" y 10 es "extrema derecha", ¿dónde se situaría usted?</span>
+                <div class="scale-row" id="escala-p12"></div>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P13. Sexo:</span>
+                <div class="options-grid">
+                    <label class="option-item"><input type="radio" name="p13" value="1" required> 1. Hombre</label>
+                    <label class="option-item"><input type="radio" name="p13" value="2"> 2. Mujer</label>
+                    <label class="option-item"><input type="radio" name="p13" value="3"> 3. Otro / Prefiere no indicar</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P14. Edad cumplida:</span>
+                <input type="number" name="p14" min="18" max="110" placeholder="Ej. 42" required>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P15. Nivel de estudios terminados más alto:</span>
+                <select name="p15" required>
+                    <option value="">-- Seleccione nivel de estudios --</option>
+                    <option value="1">1. Sin estudios o primarios incompletos</option>
+                    <option value="2">2. Educación primaria / ESO</option>
+                    <option value="3">3. Bachillerato / Formación Profesional</option>
+                    <option value="4">4. Estudios universitarios (Grado, Posgrado)</option>
+                    <option value="99">99. No contesta</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <span class="q-title">P16. Situación laboral actual:</span>
+                <select name="p16" required>
+                    <option value="">-- Seleccione situación laboral --</option>
+                    <option value="1">1. Trabaja por cuenta ajena</option>
+                    <option value="2">2. Autónomo/a o empresario/a</option>
+                    <option value="3">3. Desempleado/a</option>
+                    <option value="4">4. Jubilado/a o pensionista</option>
+                    <option value="5">5. Estudiante</option>
+                    <option value="6">6. Trabajo doméstico no remunerado</option>
+                    <option value="99">99. No contesta</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Finalizar y Registrar Encuesta</button>
+        </div>
+    </form>
+
+    <div id="resultado-msg"></div>
+</div>
+
+<script>
+    const candidatos = [
+        { id: 1, nombre: "Elena Valdés", partido: "UPA" },
+        { id: 2, nombre: "Carlos Mendoza", partido: "APN" },
+        { id: 3, nombre: "Sofía Navarro", partido: "VDE" },
+        { id: 4, nombre: "Javier Ruiz", partido: "LCI" },
+        { id: 5, nombre: "Marcos Herrera", partido: "FSO" },
+        { id: 6, nombre: "Alberto Domínguez", partido: "VTR" },
+        { id: 7, nombre: "Laura Castillo", partido: "MVE" },
+        { id: 8, nombre: "Beatriz Morales", partido: "DCI" },
+        { id: 9, nombre: "Diego Ortega", partido: "PJU" },
+        { id: 10, nombre: "Carmen Soler", partido: "AMA" }
+    ];
+
+    const partidos = [
+        { code: "UPA", label: "UPA - Unión Progresista de la Ciudad" },
+        { code: "APN", label: "APN - Alianza Popular y Nacional" },
+        { code: "VDE", label: "VDE - Verdes y Ecología Urbana" },
+        { code: "LCI", label: "LCI - Liberales por el Comercio e Innovación" },
+        { code: "FSO", label: "FSO - Frente Social Obrero" },
+        { code: "VTR", label: "VTR - Voz Tradicional y Orden" },
+        { code: "MVE", label: "MVE - Movimiento Vecinal Independiente" },
+        { code: "DCI", label: "DCI - Demócratas Cristianos e Institucionales" },
+        { code: "PJU", label: "PJU - Partido de la Juventud y el Futuro" },
+        { code: "AMA", label: "AMA - Agrupación Municipalista Alternativa" }
+    ];
+
+    function shuffle(array) {
+        return [...array].sort(() => Math.random() - 0.5);
+    }
+
+    // Inicializar listas rotadas
+    window.onload = function() {
+        const candRotados = shuffle(candidatos);
+        const tbody = document.getElementById("tabla-candidatos");
+        const selP6 = document.getElementById("select-p6");
+
+        candRotados.forEach(c => {
+            // Fila P5
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${c.nombre}</td>
+                <td>
+                    <label><input type="radio" name="p5_con_${c.id}" value="1" onchange="habilitarNota(${c.id}, true)"> Sí</label>
+                    <label style="margin-left:8px;"><input type="radio" name="p5_con_${c.id}" value="0" checked onchange="habilitarNota(${c.id}, false)"> No</label>
+                </td>
+                <td>
+                    <input type="number" id="p5_nota_${c.id}" name="p5_nota_${c.id}" min="0" max="10" disabled placeholder="0-10" style="width:70px; text-align:center;">
+                </td>
+            `;
+            tbody.appendChild(tr);
+
+            // Opción P6
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.nombre;
+            selP6.appendChild(opt);
+        });
+        selP6.innerHTML += `<option value="96">Ninguno</option><option value="98">No sabe</option><option value="99">No contesta</option>`;
+
+        // Partidos rotados en P8, P9, P10, P11
+        const partRotados = shuffle(partidos);
+        const selP8 = document.getElementById("select-p8");
+        const selP9 = document.getElementById("select-p9");
+        const selP10 = document.getElementById("select-p10");
+        const selP11 = document.getElementById("select-p11");
+
+        partRotados.forEach(p => {
+            selP8.innerHTML += `<option value="${p.code}">${p.label}</option>`;
+            selP9.innerHTML += `<option value="${p.code}">${p.label}</option>`;
+            selP10.innerHTML += `<option value="${p.code}">${p.label}</option>`;
+            selP11.innerHTML += `<option value="${p.code}">Votó a ${p.label}</option>`;
+        });
+
+        selP8.innerHTML += `
+            <option value="BLANCO">En blanco</option>
+            <option value="NULO">Voto nulo</option>
+            <option value="ABSTENCION">No votaría / Abstención</option>
+            <option value="OTRO">Otro partido</option>
+            <option value="NS">No sabe / Indeciso</option>
+            <option value="NC">No contesta</option>
+        `;
+        selP9.innerHTML += `<option value="NINGUNO">Ninguno</option><option value="NS">No sabe</option><option value="NC">No contesta</option>`;
+        selP11.innerHTML += `
+            <option value="BLANCO_NULO">Votó en blanco o nulo</option>
+            <option value="ABSTENCION">No votó (abstención)</option>
+            <option value="SIN_EDAD">No tenía edad para votar</option>
+            <option value="OTRO">Otro partido</option>
+            <option value="NS">No recuerda</option>
+            <option value="NC">No contesta</option>
+        `;
+
+        // Escalas P7 (0-10) y P12 (1-10)
+        const esc7 = document.getElementById("escala-p7");
+        for (let i = 0; i <= 10; i++) {
+            esc7.innerHTML += `<label class="scale-btn"><span>${i}</span><input type="radio" name="p7" value="${i}" required></label>`;
+        }
+        esc7.innerHTML += `<label class="scale-btn"><span>NS/NC</span><input type="radio" name="p7" value="99"></label>`;
+
+        const esc12 = document.getElementById("escala-p12");
+        for (let i = 1; i <= 10; i++) {
+            esc12.innerHTML += `<label class="scale-btn"><span>${i}</span><input type="radio" name="p12" value="${i}" required></label>`;
+        }
+        esc12.innerHTML += `<label class="scale-btn"><span>NS/NC</span><input type="radio" name="p12" value="99"></label>`;
+    };
+
+    function checkFiltroP1(val) {
+        const cuerpo = document.getElementById("cuerpo-cuestionario");
+        const alerta = document.getElementById("alerta-p1");
+        if (val === "2") {
+            cuerpo.classList.add("hidden");
+            alerta.style.display = "block";
+        } else {
+            cuerpo.classList.remove("hidden");
+            alerta.style.display = "none";
+        }
+    }
+
+    function habilitarNota(id, activo) {
+        const input = document.getElementById(`p5_nota_${id}`);
+        input.disabled = !activo;
+        if (!activo) input.value = "";
+    }
+
+    function limitarP4(checkbox) {
+        const marcados = document.querySelectorAll('input[name="p4"]:checked');
+        if (marcados.length > 2) {
+            checkbox.checked = false;
+            alert("Por favor, seleccione un máximo de 2 problemas principales.");
+        }
+    }
+
+    function logicaFlujoVoto(val) {
+        const bP9 = document.getElementById("bloque-p9");
+        const bP10 = document.getElementById("bloque-p10");
+        if (val === "NS" || val === "NC") {
+            bP9.classList.remove("hidden");
+            bP10.classList.add("hidden");
+        } else if (partidos.some(p => p.code === val)) {
+            bP9.classList.add("hidden");
+            bP10.classList.remove("hidden");
+        } else {
+            bP9.classList.add("hidden");
+            bP10.classList.add("hidden");
+        }
+    }
+
+    function logicaP9(val) {
+        const bP10 = document.getElementById("bloque-p10");
+        if (partidos.some(p => p.code === val)) {
+            bP10.classList.remove("hidden");
+        } else {
+            bP10.classList.add("hidden");
+        }
+    }
+
+    function toggleSegundoPartido(mostrar) {
+        const div = document.getElementById("div-p10-segundo");
+        if (mostrar) div.classList.remove("hidden");
+        else div.classList.add("hidden");
+    }
+
+    function validarEnvio(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const datos = Object.fromEntries(formData.entries());
+        const msg = document.getElementById("resultado-msg");
+        msg.style.display = "block";
+        msg.innerHTML = `<strong>¡Encuesta registrada correctamente!</strong><br>Distrito: ${datos.p2 || 'N/A'} | Intención directa (P8): ${datos.p8 || 'N/A'} | Recuerdo (P11): ${datos.p11 || 'N/A'}`;
+    }
+</script>
+</body>
+</html>

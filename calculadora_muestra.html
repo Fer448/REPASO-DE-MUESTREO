@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tamaño de muestra</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#14213d;--mute:#5b6577;--line:#d9dee7;--acc:#0f6b66;--accbg:#e3f1ef;--warn:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--panel:#171e2b;--ink:#e8ecf3;--mute:#9aa5b8;--line:#2a3447;--acc:#5fc4bb;--accbg:#173534;--warn:#fdba74}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 24px 8px;max-width:1100px;margin:auto}
+h1{font:600 28px/1.2 Georgia,"Iowan Old Style",serif;margin:0 0 4px}
+header p{margin:0;color:var(--mute)}
+main{max-width:1100px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:12px 0 0}
+legend{font-weight:600;padding:0 6px 0 0}
+label{display:block;margin:10px 0 4px;font-size:13.5px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:16px;margin-top:4px}.seg label{display:flex;gap:6px;align-items:center;margin:0}.seg input{width:auto}
+.hint{color:var(--mute);font-size:12.5px;margin:3px 0 0}
+.big{background:var(--accbg);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.big .n{font:600 44px/1.1 Georgia,"Iowan Old Style",serif;color:var(--acc)}
+.big .s{color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+h2{font-size:16px;margin:18px 0 0}
+.err{color:var(--warn);font-weight:600}
+ul{padding-left:20px;margin:6px 0}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Calculadora de tamaño de muestra</h1>
+<p>Población finita o infinita, cinco diseños muestrales. Todo se calcula en tu navegador.</p>
+</header>
+<main>
+<section id="form" aria-label="Datos del diseño">
+<label for="pob">Tipo de población</label>
+<select id="pob"><option value="infinita">Infinita</option><option value="finita">Finita</option></select>
+<div data-pob="finita" data-nt="estratificado" hidden>
+<label for="N">Tamaño de la población (N)</label><input id="N" type="number" value="10000" min="2">
+</div>
+<label for="tipo">Tipo de muestreo</label>
+<select id="tipo">
+<option value="mas">Aleatorio simple</option><option value="sistematico">Sistemático</option>
+<option value="estratificado">Estratificado</option><option value="conglomerados">Por conglomerados</option>
+<option value="polietapico">Polietápico</option></select>
+
+<fieldset><legend>Parámetro a estimar</legend>
+<div class="seg"><label><input type="radio" name="par" value="prop" checked>Proporción</label>
+<label><input type="radio" name="par" value="media">Media</label></div>
+<label for="conf">Nivel de confianza (%)</label><input id="conf" type="number" value="95" min="50" max="99.99" step="any">
+<div data-par="prop"><label for="eprop">Error máximo (puntos porcentuales)</label><input id="eprop" type="number" value="3" min="0.01" step="any">
+<div data-nt="estratificado"><label for="p">Proporción esperada p</label><input id="p" type="number" value="0.5" step="0.05" min="0.001" max="0.999">
+<p class="hint">0,5 es el caso más conservador.</p></div></div>
+<div data-par="media" hidden><label for="emed">Error máximo (unidades de la variable)</label><input id="emed" type="number" value="1" min="0.0001" step="any">
+<div data-nt="estratificado"><label for="sigma">Desviación típica esperada (σ)</label><input id="sigma" type="number" value="10" min="0.0001" step="any"></div></div>
+<label for="resp">Tasa de respuesta esperada (%)</label><input id="resp" type="number" value="100" min="1" max="100">
+</fieldset>
+
+<fieldset data-t="estratificado" hidden><legend>Estratos</legend>
+<label for="alloc">Afijación</label>
+<select id="alloc"><option value="prop">Proporcional</option><option value="igual">Igual</option><option value="neyman">Óptima (Neyman)</option></select>
+<label for="H">Número de estratos</label><input id="H" type="number" value="3" min="2" max="15">
+<div id="strata"></div>
+</fieldset>
+
+<fieldset data-t="conglomerados,polietapico" hidden><legend>Conglomerados</legend>
+<label for="m">Conglomerados a seleccionar (opcional)</label><input id="m" type="number" min="1">
+<label for="b">Unidades por conglomerado (opcional)</label><input id="b" type="number" min="1">
+<label for="rho">Correlación intraclase ρ</label><input id="rho" type="number" value="0.05" min="0" max="1" step="0.01">
+<label for="deff">Efecto de diseño manual</label><input id="deff" type="number" value="2" min="1" step="0.1">
+<p class="hint">Solo se usa si no indicas ni el número ni el tamaño de los conglomerados.</p>
+<div data-t="polietapico" hidden><label for="etapas">Número de etapas (opcional)</label><input id="etapas" type="number" min="2" max="6" placeholder="2 por defecto"></div>
+</fieldset>
+</section>
+
+<section aria-live="polite">
+<div id="out"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+const fmt=(x,d=2)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const int=x=>Math.ceil(x-1e-9);
+
+// Inverso de la normal estándar (aproximación de Acklam)
+function qnorm(p){
+  const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+        b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+        c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+        d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];
+  const lo=0.02425;let q,r;
+  if(p<lo){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  if(p>1-lo){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  q=p-0.5;r=q*q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+
+const par=()=>document.querySelector('input[name=par]:checked').value;
+
+function vis(){
+  const t=$('tipo').value,pob=$('pob').value,pr=par();
+  document.querySelectorAll('[data-t],[data-nt],[data-pob],[data-par]').forEach(e=>{
+    let ok=true;const d=e.dataset;
+    if(d.t)ok=ok&&d.t.split(',').includes(t);
+    if(d.nt)ok=ok&&!d.nt.split(',').includes(t);
+    if(d.pob)ok=ok&&d.pob===pob;
+    if(d.par)ok=ok&&d.par===pr;
+    e.hidden=!ok;
+  });
+}
+
+function strata(){
+  const H=Math.max(2,Math.min(15,num('H')||2)),fin=$('pob').value==='finita',pr=par()==='prop';
+  let h='';
+  for(let i=1;i<=H;i++)h+=`<div class="row"><div><label for="Nh${i}">${fin?'N'+i+' (tamaño)':'Peso '+i+' (%)'}</label><input id="Nh${i}" type="number" min="0.0001" step="any" value="${fin?1000:Math.round(1000/H)/10}"></div>`+
+    `<div><label for="Sh${i}">${pr?'p'+i:'σ'+i}</label><input id="Sh${i}" type="number" min="0.0001" step="any" value="${pr?0.5:10}"></div></div>`;
+  $('strata').innerHTML=h;
+}
+
+function need(c,msg){if(!c)throw new Error(msg)}
+
+function calc(){
+  const fin=$('pob').value==='finita',esP=par()==='prop',tipo=$('tipo').value;
+  const conf=num('conf');need(conf&&conf>=50&&conf<100,'Indica un nivel de confianza entre 50 y 99,99.');
+  const z=qnorm(1-(1-conf/100)/2);
+  const e=esP?(num('eprop')||0)/100:(num('emed')||0);need(e>0,'Indica un error máximo positivo.');
+  const r=(num('resp')||0)/100;need(r>0&&r<=1,'La tasa de respuesta debe estar entre 1 y 100.');
+  const pasos=[],notas=[];let det=null,detT=null,n,N=Infinity;
+  const add=(k,v)=>pasos.push([k,v]);
+  add('Valor crítico z',fmt(z,4));add('Error máximo e',esP?fmt(e*100)+' p. p.':fmt(e,4));
+
+  if(tipo==='estratificado'){
+    const H=num('H');need(H>=2,'Indica al menos 2 estratos.');
+    const Nh=[],Sh=[];
+    for(let i=1;i<=H;i++){Nh.push(num('Nh'+i));Sh.push(num('Sh'+i))}
+    need(Nh.every(v=>v>0)&&Sh.every(v=>v>0),'Completa los datos de todos los estratos.');
+    if(esP)need(Sh.every(v=>v<1),'Cada p debe estar entre 0 y 1.');
+    const S2=Sh.map(s=>esP?s*(1-s):s*s),tot=Nh.reduce((a,b)=>a+b),W=Nh.map(v=>v/tot);
+    const al=$('alloc').value;
+    let w=al==='prop'?W:al==='igual'?W.map(()=>1/H):(()=>{const q=W.map((x,i)=>x*Math.sqrt(S2[i])),s=q.reduce((a,b)=>a+b);return q.map(x=>x/s)})();
+    N=fin?tot:Infinity;
+    const num_=W.reduce((a,x,i)=>a+x*x*S2[i]/w[i],0);
+    const den=e*e/(z*z)+(fin?W.reduce((a,x,i)=>a+x*S2[i],0)/N:0);
+    n=num_/den;
+    add('Población total N',fin?fmt(N,0):'infinita');
+    add('Afijación',{prop:'Proporcional',igual:'Igual',neyman:'Óptima (Neyman)'}[al]);
+    add('Tamaño de muestra total n',fmt(n));
+    const nh=w.map(x=>int(int(n)*x));
+    detT='Reparto por estratos';
+    det={head:['Estrato','Peso','Varianza','Muestra n<sub>h</sub>'],rows:nh.map((v,i)=>[i+1,fmt(W[i]*100,1)+' %',fmt(S2[i],4),v])};
+    notas.push(`La suma de las n_h redondeadas es ${nh.reduce((a,b)=>a+b)}; puede diferir un poco de n por el redondeo.`);
+    if(!fin)notas.push('En población infinita los pesos se normalizan a suma 100 %.');
+    n=Math.max(int(n),nh.reduce((a,b)=>a+b));
+  }else{
+    let n0;
+    if(esP){const p=num('p');need(p>0&&p<1,'p debe estar entre 0 y 1.');n0=z*z*p*(1-p)/(e*e)}
+    else{const s=num('sigma');need(s>0,'Indica una desviación típica positiva.');n0=z*z*s*s/(e*e)}
+    add('Tamaño base n₀ (población infinita)',fmt(n0));
+    let nm=n0;
+    if(fin){N=num('N');need(N>=2,'Indica el tamaño de la población N.');nm=n0/(1+(n0-1)/N);add('Población N',fmt(N,0));add('n con corrección por población finita',fmt(nm))}
+    n=nm;
+    if(tipo==='sistematico'){
+      if(fin){add('Intervalo de selección k = N/n','1 de cada '+Math.floor(N/int(n)));notas.push('Elige un arranque aleatorio entre 1 y k y comprueba que el marco no tenga periodicidades.')}
+      else notas.push('En población infinita no hay intervalo k definido: selecciona 1 de cada k unidades según vayan llegando.');
+    }
+    if(tipo==='conglomerados'||tipo==='polietapico'){
+      const rho=num('rho');need(rho!==null&&rho>=0&&rho<=1,'ρ debe estar entre 0 y 1.');
+      let m=num('m'),b=num('b'),deff;add('Correlación intraclase ρ',fmt(rho,3));
+      if(m){const den=1-nm*rho/m;need(den>0,`Con ρ = ${rho} necesitas más de ${int(nm*rho)} conglomerados para alcanzar la precisión pedida.`);
+        n=nm*(1-rho)/den;b=n/m;add('Conglomerados m (dato)',fmt(m,0));add('Unidades por conglomerado resultantes',fmt(int(b),0));n=m*int(b);deff=n/nm}
+      else if(b){deff=1+(b-1)*rho;n=nm*deff;m=int(n/b);add('Unidades por conglomerado b (dato)',fmt(b,0));add('Conglomerados necesarios m = n/b',fmt(m,0));n=Math.max(n,m*b)}
+      else{deff=num('deff');need(deff>=1,'El efecto de diseño debe ser ≥ 1.');n=nm*deff;notas.push('No has indicado número ni tamaño de conglomerados: se usa el efecto de diseño manual y no se calcula el número de conglomerados.')}
+      add('Efecto de diseño (deff)',fmt(deff,3));add('Tamaño con efecto de diseño',fmt(n));
+      if(tipo==='polietapico'){
+        let k=num('etapas');k=k?Math.round(k):2;need(k>=2,'Un diseño polietápico tiene al menos 2 etapas.');add('Número de etapas',String(k));
+        if(m&&b){
+          const ps=int(Math.pow(b,1/(k-1)));let sel=int(m);
+          const rows=[[1,'Unidades primarias',sel,sel]];
+          for(let j=2;j<=k;j++){sel*=ps;rows.push([j,j===k?'Unidades finales (elementos)':'Unidades de etapa '+j,sel,ps])}
+          detT='Reparto orientativo por etapas';det={head:['Etapa','Unidad','Seleccionar','Por unidad de la etapa anterior'],rows};
+          notas.push('El reparto entre etapas intermedias es orientativo: el tamaño del conglomerado se reparte de forma geométrica. Ajústalo según costes y estructura del marco.');
+        }else notas.push('Indica el número de conglomerados o su tamaño medio para obtener el reparto por etapas.');
+      }
+    }
+    n=int(n);
+  }
+  const naj=int(n/r);
+  add('Muestra efectiva necesaria',fmt(n,0));add('Tasa de respuesta esperada',fmt(r*100,0)+' %');add('Muestra a contactar (ajustada por no respuesta)',fmt(naj,0));
+  if(fin&&isFinite(N)&&naj>N)notas.push('⚠ La muestra ajustada supera el tamaño de la población: con esa precisión el diseño no es viable; considera un censo o una precisión menor.');
+  return {n,naj,pasos,det,detT,notas,tipo,fin,esP};
+}
+
+const tbl=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+function formulas(x){
+  const f=[];
+  if(x.tipo!=='estratificado'){
+    f.push(x.esP?'n₀ = z² · p(1 − p) / e²':'n₀ = z² · σ² / e²');
+    if(x.fin)f.push('n = n₀ / (1 + (n₀ − 1)/N)');
+  }else f.push(x.fin?'n = Σ(W<sub>h</sub>² S<sub>h</sub>² / w<sub>h</sub>) / (e²/z² + Σ W<sub>h</sub> S<sub>h</sub>² / N)':'n = Σ(W<sub>h</sub>² S<sub>h</sub>² / w<sub>h</sub>) / (e²/z²)');
+  if(x.tipo==='sistematico'&&x.fin)f.push('k = ⌊N / n⌋');
+  if(x.tipo==='conglomerados'||x.tipo==='polietapico')f.push('n = n<sub>MAS</sub> · deff, con deff = 1 + (b − 1)ρ');
+  f.push('n ajustada = n / tasa de respuesta');
+  return '<ul>'+f.map(s=>`<li><code>${s}</code></li>`).join('')+'</ul>';
+}
+
+function render(){
+  vis();
+  const out=$('out');
+  try{
+    const x=calc();
+    out.innerHTML=`<div class="big"><div class="n">n = ${fmt(x.n,0)}</div><div class="s">Muestra a contactar con no respuesta: <b>${fmt(x.naj,0)}</b></div></div>`+
+      '<h2>Detalle del cálculo</h2>'+tbl(['Paso','Valor'],x.pasos)+
+      (x.det?`<h2>${x.detT}</h2>`+tbl(x.det.head,x.det.rows):'')+
+      '<h2>Fórmulas utilizadas</h2>'+formulas(x)+
+      (x.notas.length?'<h2>Notas</h2><ul>'+x.notas.map(n=>`<li>${n}</li>`).join('')+'</ul>':'');
+  }catch(err){out.innerHTML=`<p class="err">${err.message}</p>`}
+}
+
+['pob','H'].forEach(id=>$(id).addEventListener('input',()=>{strata();render()}));
+document.querySelectorAll('input[name=par]').forEach(el=>el.addEventListener('input',()=>{strata();render()}));
+$('form').addEventListener('input',render);
+strata();render();
+</script>
+</body>
+</html>
